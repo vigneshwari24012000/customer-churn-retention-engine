@@ -60,6 +60,11 @@ customer-churn-retention-engine/
 * **Key EDA Insights:**
   * **Month-to-Month contracts** exhibit nearly **2.5x higher churn** than annual/two-year contracts.
   * Subscribers with **unresolved support tickets** and **< 6 months tenure** represent the highest concentration of early churn.
+  * 
+* **Statistical Validation (`scipy.stats` Hypothesis Testing):**
+  * **Chi-Square Test of Independence (`contract_type` vs. `churned`):** Confirmed that contract type significantly drives churn ($\chi^2 = 147.36,\; p = 1.00 \times 10^{-32} < 0.05$), rejecting the null hypothesis of independence.
+  * **Welch's Two-Sample t-Test (`monthly_charge` across Churned vs. Retained):** Confirmed that churned subscribers pay a statistically higher average monthly charge (₹838.55 vs. ₹770.81; $t = 6.12,\; p = 1.23 \times 10^{-9} < 0.05$).
+
 
 ### C. Leak-Free Machine Learning Pipeline (`Scikit-Learn`)
 * Built an end-to-end **`ColumnTransformer` + `Pipeline`** (`SimpleImputer`, `StandardScaler`, `OneHotEncoder(handle_unknown='ignore')`) fit strictly after a **stratified 80/20 train-test split** (`stratify=y`) to prevent data leakage.
